@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Delivery 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:'Poppins', sans-serif;
+background:linear-gradient(to top,#ffd6e7,#ffeaf4,#fff6fb);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.scene{
+text-align:center;
+}
+
+h1{
+font-family:'Pacifico', cursive;
+color:#ff3d6d;
+}
+
+#bird{
+position:absolute;
+width:120px;
+left:-150px;
+top:40%;
+animation:fly 8s linear forwards;
+}
+
+@keyframes fly{
+0%{left:-150px;}
+100%{left:50%;}
+}
+
+#envelope{
+width:160px;
+cursor:pointer;
+display:none;
+animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+from{transform:translateY(0);}
+to{transform:translateY(-10px);}
+}
+
+.letter{
+display:none;
+background:#fff;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+max-width:320px;
+margin:auto;
+background-image:url('https://i.imgur.com/9z3pZcF.png');
+background-size:cover;
+}
+
+.buttons{
+margin-top:20px;
+position:relative;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff3d6d;
+color:white;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+#no{
+background:#ccc;
+position:absolute;
+}
+
+.meme{
+display:none;
+margin-top:20px;
+}
+
+.hearts{
+position:absolute;
+color:red;
+font-size:25px;
+cursor:pointer;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+.firework{
+position:absolute;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<h1 id="arrival">A special delivery is arriving...</h1>
+
+<img id="bird" src="https://i.imgur.com/QZ6XyFZ.gif">
+
+<img id="envelope" src="https://i.imgur.com/N5uCbDu.png">
+
+<div class="letter" id="letter">
+
+<h2>💌</h2>
+
+<p style="font-size:20px;">
+4 Valentines later and I choose You everytime ❤️  
+<br><br>
+Megan will you be my Valentine?
+</p>
+
+<div class="buttons">
+<button id="yes">YES ❤️</button>
+<button id="no">NO</button>
+</div>
+
+</div>
+
+<div class="meme" id="meme">
+<h2>YAAAY!!! 🎉</h2>
+<img src="https://i.imgur.com/4M7IWwP.gif" width="250">
+</div>
+
+</div>
+
+<!-- Sounds -->
+<audio id="pop" src="https://assets.mixkit.co/sfx/preview/mixkit-bubbly-achievement-tone-3193.mp3"></audio>
+
+<script>
+
+const bird = document.getElementById("bird");
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const meme = document.getElementById("meme");
+const pop = document.getElementById("pop");
+
+setTimeout(()=>{
+bird.style.display="none";
+envelope.style.display="block";
+document.getElementById("arrival").innerText="Click the letter 💌";
+},8000);
+
+envelope.onclick=()=>{
+letter.style.display="block";
+envelope.style.display="none";
+};
+
+no.addEventListener("mouseover",()=>{
+let x=Math.random()*200-100;
+let y=Math.random()*100-50;
+no.style.transform=`translate(${x}px,${y}px)`;
+});
+
+yes.onclick=()=>{
+pop.play();
+startCelebration();
+meme.style.display="block";
+createHearts();
+};
+
+function startCelebration(){
+
+confetti({
+particleCount:200,
+spread:120,
+origin:{y:0.6}
+});
+
+fireworks();
+
+}
+
+function createHearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.classList.add("hearts");
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.onclick=()=>{
+alert("I love you ❤️");
+};
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},700);
+}
+
+function fireworks(){
+for(let i=0;i<50;i++){
+let fw=document.createElement("div");
+fw.classList.add("firework");
+
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*100+"vh";
+
+fw.style.background=`hsl(${Math.random()*360},100%,60%)`;
+
+document.body.appendChild(fw);
+
+fw.animate([
+{transform:"scale(0)"},
+{transform:"scale(6)",opacity:0}
+],{
+duration:1000,
+easing:"ease-out"
+});
+
+setTimeout(()=>fw.remove(),1000);
+}
+}
+
+</script>
+
+</body>
+</html>
